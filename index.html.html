@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Event Planners - Crafting Unforgettable Moments</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --light-lavender: #D9D0E4; /* Soft lavender-grey */
+            --deep-plum: #47306B;    /* Deep, rich plum */
+            --text-light: #f0f0f0;   /* Text on dark backgrounds */
+            --text-dark: #333333;    /* Text on light backgrounds (for contrast) */
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+            /* New variable for card background to ensure consistent dark card color */
+            --dark-card-bg: rgba(71, 48, 107, 0.8); /* Slightly transparent dark plum for cards */
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif; /* Primary text font */
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--text-dark); /* Default text color for light sections */
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+            background-color: var(--light-lavender); /* Base background for the page */
+        }
+
+        /* --- Utility Classes & Base Styles --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif; /* Headings font */
+            color: var(--deep-plum); /* Deep plum for headings on light backgrounds */
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 3.5em; }
+        h2 { font-size: 2.8em; }
+        h3 { font-size: 1.8em; }
+
+        a {
+            text-decoration: none;
+            color: var(--deep-plum); /* Default link color */
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--text-dark); /* Darker text on hover for contrast */
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px; /* Increased padding for more elegance */
+            background-color: rgba(71, 48, 107, 0.9); /* Deep plum with slight transparency for depth */
+            box-shadow: 0 6px 20px var(--shadow-dark); /* Stronger, softer shadow */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px); /* Frosted glass effect (modern browsers) */
+            border-bottom: 1px solid rgba(217, 208, 228, 0.1); /* Very subtle border for definition */
+        }
+
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1em; /* Slightly larger logo */
+            font-weight: bold;
+            color: var(--light-lavender); /* Light lavender for logo */
+            transition: color 0.3s ease, text-shadow 0.3s ease; /* Smooth transition for logo color and shadow */
+            text-shadow: 0 0 5px var(--light-lavender); /* Initial subtle glow */
+            animation: glitter 2s infinite alternate; /* Apply glitter animation */
+            letter-spacing: 1px; /* Add slight letter spacing for elegance */
+        }
+
+        @keyframes glitter {
+            0% {
+                text-shadow: 0 0 8px var(--light-lavender), 0 0 15px var(--light-lavender);
+            }
+            50% {
+                text-shadow: 0 0 15px var(--light-lavender), 0 0 25px var(--light-lavender), 0 0 35px var(--light-lavender);
+            }
+            100% {
+                text-shadow: 0 0 8px var(--light-lavender), 0 0 15px var(--light-lavender);
+            }
+        }
+
+        .navbar .logo:hover {
+            color: var(--text-light); /* Brighter white on hover for logo */
+            text-shadow: 0 0 10px var(--text-light), 0 0 20px var(--text-light), 0 0 30px var(--text-light); /* More pronounced glow on hover */
+            animation: none; /* Stop glitter on hover if you prefer a steady glow */
+        }
+
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-links li {
+            margin-left: 40px; /* More space between links */
+        }
+
+        .navbar-links a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--light-lavender); /* Light lavender for navbar links */
+            padding: 10px 15px; /* Added vertical padding for a larger hit area */
+            position: relative;
+            overflow: hidden; /* Important for background effects */
+            transition: color 0.3s ease, transform 0.2s ease; /* Smooth text color and slight transform transition */
+            border-radius: 8px; /* Rounded corners for the background effect */
+        }
+
+        .navbar-links a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--light-lavender); /* Light lavender background */
+            transform: scaleX(0); /* Start hidden, scaled horizontally */
+            transform-origin: left; /* Scale from the left */
+            transition: transform 0.3s ease-out; /* Smooth expansion */
+            z-index: -1; /* Place behind text */
+            border-radius: 8px; /* Match link border-radius */
+            opacity: 0.2; /* Subtle background opacity */
+        }
+
+        .navbar-links a:hover {
+            color: var(--deep-plum); /* Change text color to deep plum on hover */
+            transform: translateY(-2px); /* Slight lift effect on hover */
+        }
+
+        .navbar-links a:hover::before {
+            transform: scaleX(1); /* Expand background on hover */
+            opacity: 0.5; /* Increase background opacity on hover */
+        }
+
+        /* Optional: Active link styling (e.g., for the current page) */
+        .navbar-links a.active {
+            color: var(--deep-plum); /* Text color plum when active */
+            background-color: var(--light-lavender); /* Light lavender background when active */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for active state */
+            transform: translateY(-1px); /* Slightly lifted */
+        }
+
+        .navbar-links a.active::before {
+            /* Hide the ::before element for active state as background is directly set */
+            display: none;
+        }
+        /* --- Buttons --- */
+        .cta-button {
+            background-color: var(--deep-plum); /* Plum for primary buttons */
+            color: var(--text-light); /* Light text on dark button */
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px var(--shadow-dark);
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            animation: glow 1.5s infinite alternate;
+            border: none; /* Ensure no default button border */
+            cursor: pointer; /* Indicate it's clickable */
+        }
+
+        .cta-button:hover {
+            background-color: var(--light-lavender); /* Light lavender on hover */
+            color: var(--deep-plum); /* Plum text on light hover */
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            animation: none; /* Stop glow on hover for a cleaner look */
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            /* Background gradient using both colors, overlay with light lavender */
+            background: linear-gradient(rgba(217, 208, 228, 0.2), rgba(217, 208, 228, 0.2)),
+                        url('https://i.pinimg.com/1200x/00/33/71/0033716e1f0c9c5a1a3ceb84d38e37e5.jpg') no-repeat center center/cover; /* Placeholder for a future background image */
+            color: var(--deep-plum); /* Plum text for hero section */
+            text-align: center;
+            padding: 120px 20px; /* Increased top/bottom padding for more breathing room */
+            min-height: 80vh; /* Make hero section taller */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em; /* Slightly larger heading */
+            margin-bottom: 25px;
+            color: var(--deep-plum); /* Ensure h1 is plum */
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2); /* More prominent text shadow */
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3em; /* Larger paragraph text */
+            margin-bottom: 40px; /* More space below paragraph */
+            max-width: 800px; /* Constrain width for better readability */
+            color: var(--deep-plum); /* Ensure text is plum */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero .cta-button {
+            animation: scaleIn 1s ease-out 0.5s forwards, glow 1.5s infinite alternate;
+            opacity: 0;
+            background-color: var(--deep-plum); /* Ensure this button is plum */
+            color: var(--text-light); /* Light text */
+        }
+        .hero .cta-button:hover {
+            background-color: var(--light-lavender); /* Light lavender on hover */
+            color: var(--deep-plum); /* Plum text on hover */
+        }
+
+        /* --- Our Services Section --- */
+        .services {
+            padding: 100px 0; /* More padding */
+            background-color: var(--deep-plum); /* Dark plum background for services */
+            color: var(--text-light); /* Light text on dark background */
+            text-align: center;
+        }
+
+        .services h2 {
+            color: var(--light-lavender); /* Light lavender heading on dark background */
+            margin-bottom: 50px; /* More space below heading */
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px; /* More gap between items */
+            padding: 20px;
+        }
+
+        .service-item {
+            background-color: var(--dark-card-bg); /* Use slightly lighter dark for service cards */
+            padding: 40px; /* More padding */
+            border-radius: 12px; /* Slightly more rounded corners */
+            box-shadow: 0 6px 20px var(--shadow-dark); /* Enhanced shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light); /* Light text for service item content */
+        }
+
+        .service-item:hover {
+            transform: translateY(-12px) scale(1.03); /* More pronounced lift and slight scale */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); /* Even stronger shadow on hover */
+            background-color: var(--light-lavender); /* Light lavender on hover */
+            color: var(--deep-plum); /* Plum text on hover */
+        }
+
+        .service-item .icon {
+            font-size: 4em; /* Larger icons */
+            color: var(--light-lavender); /* Light lavender icon color */
+            margin-bottom: 20px; /* More space below icon */
+            transition: color 0.3s ease;
+        }
+
+        .service-item:hover .icon {
+            color: var(--deep-plum); /* Plum icon on hover */
+        }
+
+        .service-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em; /* Larger heading */
+            margin-bottom: 15px; /* More space below heading */
+            color: var(--light-lavender); /* Light lavender heading in service item */
+        }
+        .service-item:hover h3 {
+            color: var(--deep-plum); /* Plum heading on hover */
+        }
+        .service-item p {
+            font-size: 1.1em; /* Slightly larger paragraph text */
+        }
+
+
+        /* --- Gallery Section --- */
+        .gallery {
+            padding: 100px 0; /* More padding */
+            background-color: var(--light-lavender); /* Light lavender background for gallery */
+            text-align: center;
+            color: var(--text-dark); /* Dark text for gallery */
+        }
+
+        .gallery h2 {
+            color: var(--deep-plum); /* Plum heading */
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Adjusted min-width for larger images */
+            gap: 30px; /* More gap */
+            padding: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px; /* More rounded corners */
+            box-shadow: 0 6px 15px var(--shadow-dark); /* Stronger shadow */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px; /* Slightly taller images */
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15); /* Slightly more zoom on hover */
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(71, 48, 107, 0.85); /* Deep plum with more transparency */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease; /* Slower transition for a smoother fade */
+            border-radius: 12px;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .gallery-item .overlay-text {
+            color: var(--text-light); /* Light text on dark overlay */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 1.8em; /* Larger overlay text */
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+            transform: translateY(30px); /* Start further down */
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .gallery-item:hover .overlay-text {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- Testimonials Section --- */
+        .testimonials {
+            padding: 100px 0; /* More padding */
+            background-color: var(--deep-plum); /* Dark plum background */
+            color: var(--text-light); /* Light text */
+            text-align: center;
+        }
+
+        .testimonials h2 {
+            color: var(--light-lavender); /* Light lavender heading */
+            margin-bottom: 50px;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px; /* More gap */
+            padding: 20px;
+        }
+
+        .testimonial-item {
+            background-color: var(--dark-card-bg); /* Darker card background */
+            padding: 40px; /* More padding */
+            border-radius: 12px; /* More rounded corners */
+            box-shadow: 0 6px 20px var(--shadow-dark); /* Stronger shadow */
+            flex: 1 1 calc(33% - 60px); /* Adjusted flex for better spacing */
+            min-width: 300px; /* Increased min-width */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: var(--text-light); /* Light text for testimonials */
+        }
+
+        .testimonial-item:hover {
+            transform: translateY(-10px); /* More lift */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); /* Stronger shadow on hover */
+        }
+
+        .testimonial-item .client-photo {
+            width: 100px; /* Larger photo */
+            height: 100px; /* Larger photo */
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px; /* More space */
+            border: 5px solid var(--light-lavender); /* Thicker border */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .testimonial-item:hover .client-photo {
+            transform: scale(1.1); /* More pronounced scale */
+            border-color: var(--text-light); /* White border on hover */
+        }
+
+        .testimonial-item .stars {
+            color: #FFD700; /* Gold color for stars - kept for standard star color */
+            margin-bottom: 15px; /* More space */
+            font-size: 1.6em; /* Larger stars */
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            margin-bottom: 20px; /* More space */
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.1em; /* Slightly larger text */
+        }
+
+        .testimonial-item .client-name {
+            font-weight: bold;
+            color: var(--light-lavender); /* Light lavender for client name */
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1em; /* Slightly larger name */
+        }
+
+        /* --- Contact CTA Section --- */
+        .contact-cta {
+            background-color: var(--light-lavender); /* Light lavender background */
+            color: var(--deep-plum); /* Plum text */
+            text-align: center;
+            padding: 100px 20px; /* More padding */
+        }
+
+        .contact-cta h2 {
+            font-size: 3.5em; /* Larger heading */
+            margin-bottom: 40px; /* More space */
+            color: var(--deep-plum); /* Plum heading */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-cta .cta-button {
+            background-color: var(--deep-plum); /* Plum button */
+            color: var(--text-light); /* Light text on button */
+            animation: none; /* No glow on this button, as it's a direct CTA */
+        }
+
+        .contact-cta .cta-button:hover {
+            background-color: var(--light-lavender); /* Light lavender on hover */
+            color: var(--deep-plum); /* Plum text on hover */
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- CSS Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInFromTop {
+            from { transform: translateY(-70px); opacity: 0; } /* Adjusted start position */
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.7); opacity: 0; } /* Start smaller */
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 8px var(--deep-plum), 0 0 15px var(--deep-plum); } /* Stronger plum glow */
+            100% { box-shadow: 0 0 20px var(--deep-plum), 0 0 35px var(--deep-plum); }
+        }
+
+
+       :root {
+    --deep-plum: #47306B;
+    --light-lavender: #D9D0E4;
+    --text-dark: #333333; /* Assuming you have a dark text color defined */
+    --text-light: #F8F8F8; /* A very light off-white for text on dark backgrounds */
+}
+
+/* Footer */
+footer {
+    background-color: var(--deep-plum); /* Changed to deep plum for a luxurious, dark footer */
+    color: var(--text-light); /* Light text on dark background */
+    padding: 3.5rem 1rem; /* Increased padding for a more substantial feel */
+    position: relative; /* Needed for any potential absolute positioning of elements like patterns */
+    overflow: hidden; /* Ensures no overflow from subtle background elements */
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem; /* Increased gap for more distinct sections */
+    max-width: 1300px; /* Slightly wider max-width for more content space */
+    margin: 0 auto;
+    position: relative;
+    z-index: 1; /* Ensures content is above any background effects */
+}
+
+.footer-section {
+    flex: 1 1 calc(25% - 3rem); /* Adjusted flex for new gap */
+    min-width: 250px; /* Increased min-width for better readability on smaller screens */
+    padding: 15px; /* Added internal padding to sections */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    border-radius: 10px; /* Rounded corners for the sections */
+    background-color: rgba(255, 255, 255, 0.05); /* Very subtle transparent white background for cards within footer */
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* For the sheen effect */
+    overflow: hidden; /* For the sheen effect */
+}
+
+.footer-section:hover {
+    transform: translateY(-5px); /* Slight lift on hover */
+    background-color: rgba(255, 255, 255, 0.1); /* Slightly more opaque on hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+}
+
+/* Sheen effect for footer sections */
+.footer-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Start off-screen to the left */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent); /* Subtle white sheen */
+    transition: left 0.7s ease-out; /* Control the speed of the sparkle */
+}
+
+.footer-section:hover::before {
+    left: 100%; /* Move across to the right on hover */
+}
+
+.footer-section h3 {
+    font-family: 'Playfair Display', serif; /* Use heading font for footer headings */
+    color: var(--light-lavender); /* Light lavender for footer headings */
+    margin-bottom: 0.8rem;
+    font-size: 1.5em; /* Larger, more prominent headings */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.footer-section .divider {
+    width: 70px; /* Wider divider */
+    height: 3px; /* Thicker divider */
+    background: var(--light-lavender); /* Light lavender divider */
+    margin-bottom: 1.5rem; /* More space */
+    border-radius: 2px; /* Soften edges */
+}
+
+.footer-section p,
+.footer-section ul,
+.footer-section span { /* Added span for contact details */
+    color: var(--text-light); /* Ensure light text for all content */
+    font-size: 1rem; /* Slightly larger font */
+    line-height: 1.7; /* Increased line height for readability */
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.8rem; /* More space between list items */
+}
+
+.footer-section ul li a {
+    color: var(--text-light); /* Light text for footer links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+    padding-bottom: 3px; /* Space for underline effect */
+}
+
+.footer-section ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--light-lavender); /* Light lavender underline */
+    transition: width 0.3s ease-out;
+}
+
+.footer-section ul li a:hover {
+    color: var(--light-lavender); /* Highlight on hover with lavender */
+}
+
+.footer-section ul li a:hover::after {
+    width: 100%; /* Expand underline on hover */
+}
+
+.footer-section.contact img {
+    filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(180deg) brightness(120%) contrast(100%); /* Make icons light */
+    vertical-align: middle;
+    margin-right: 8px; /* Space between icon and text */
+}
+
+.footer-section.qr-code {
+    display: flex; /* Use flexbox for QR section */
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    justify-content: center; /* Center content vertically */
+    text-align: center;
+}
+.footer-section.qr-code img {
+    max-width: 140px; /* Larger QR code */
+    height: auto;
+    margin-bottom: 1.5rem; /* More space */
+    border-width: 4px; /* Thicker border */
+    border-style: solid;
+    border-color: var(--light-lavender); /* Light lavender border */
+    box-shadow: 0 0 15px rgba(217, 208, 228, 0.3); /* Subtle glow around QR code */
+    border-radius: 5px; /* Slight rounding for the QR code border */
+}
+.footer-section.qr-code p {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--light-lavender); /* Light lavender text for QR prompt */
+}
+
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3.5rem; /* Increased margin for separation */
+    padding-top: 1.5rem; /* Increased padding */
+    border-top: 1px solid rgba(217, 208, 228, 0.2); /* Lighter, more subtle border */
+    font-size: 0.95rem; /* Slightly larger font */
+    color: rgba(255, 255, 255, 0.7); /* Slightly transparent white for copyright */
+}
+
+/* Background radial gradients for the footer itself */
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(217, 208, 228, 0.05), transparent 70%),
+                radial-gradient(circle at 90% 80%, rgba(217, 208, 228, 0.05), transparent 70%); /* Subtle radial gradients */
+    z-index: 0;
+}
+
+
+/* Responsive Design */
+@media screen and (max-width: 992px) {
+    .footer-container {
+        gap: 2rem;
+    }
+    .footer-section {
+        flex: 1 1 calc(50% - 2rem);
+        min-width: unset; /* Allow flexibility */
+    }
+    .footer-section h3 {
+        font-size: 1.3em;
+    }
+    .footer-section .divider {
+        margin-bottom: 1rem;
+    }
+    .footer-section.qr-code img {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 3rem 0.5rem;
+    }
+    .footer-container {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 0 15px; /* Add padding to container on small screens */
+    }
+
+    .footer-section {
+        min-width: 100%;
+        text-align: center;
+    }
+    .footer-section .divider {
+        margin: 0.8rem auto 1.2rem auto; /* Center divider on mobile */
+    }
+    .footer-section.contact img {
+        margin-right: 5px;
+    }
+    .footer-section.qr-code img {
+        max-width: 100px;
+    }
+    .footer-section h3 {
+        font-size: 1.2em;
+    }
+    .footer-section p, .footer-section ul, .footer-section span { /* Added span */
+        font-size: 0.9rem;
+    }
+    .footer-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-section h3 {
+        font-size: 1.1em;
+    }
+    .footer-section p, .footer-section ul li, .footer-section span { /* Added span */
+        font-size: 0.85rem;
+    }
+    .footer-section ul li a::after {
+        height: 0.5px; /* Thinner underline on very small screens */
+    }
+}
+
+        /* Responsive Design */
+        @media screen and (max-width: 992px) {
+            h1 { font-size: 3em; }
+            h2 { font-size: 2.4em; }
+            h3 { font-size: 1.6em; }
+
+            .hero {
+                min-height: 70vh;
+                padding: 100px 20px;
+            }
+            .hero h1 { font-size: 3.5em; }
+            .hero p { font-size: 1.2em; }
+
+            .service-grid, .gallery-grid, .testimonial-grid {
+                gap: 30px;
+            }
+
+            .service-item, .gallery-item, .testimonial-item {
+                padding: 30px;
+            }
+            .testimonial-item {
+                flex: 1 1 calc(50% - 30px);
+            }
+            .gallery-item img {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+            }
+            .navbar .logo {
+                font-size: 1.8em;
+            }
+            .navbar-links {
+                margin-top: 15px;
+                flex-direction: column;
+                width: 100%;
+            }
+            .navbar-links li {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar-links a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .hero {
+                padding: 80px 15px;
+                min-height: 60vh;
+            }
+            .hero h1 {
+                font-size: 2.8em;
+            }
+            .hero p {
+                font-size: 1.1em;
+            }
+            .hero .cta-button {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+
+            .service-grid, .gallery-grid, .testimonial-grid {
+                gap: 20px;
+                padding: 15px;
+            }
+
+            .service-item, .gallery-item, .testimonial-item {
+                min-width: unset;
+                flex: 1 1 calc(100% - 20px);
+            }
+            .gallery-item img {
+                height: 200px;
+            }
+
+            .services h2,
+            .gallery h2,
+            .testimonials h2,
+            .contact-cta h2 {
+                font-size: 2.2em;
+                margin-bottom: 30px;
+            }
+
+            .contact-cta .cta-button {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .footer-section {
+                min-width: 100%;
+                text-align: center; /* Center footer sections on mobile */
+            }
+            .footer-section .divider {
+                margin: 0.8rem auto 1.2rem auto; /* Center divider on mobile */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 15px;
+                min-height: 50vh;
+            }
+            .hero h1 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+            .hero p {
+                font-size: 0.95em;
+                margin-bottom: 25px;
+            }
+
+            .hero .cta-button,
+            .contact-cta .cta-button {
+                font-size: 0.9em;
+                padding: 10px 20px;
+            }
+
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.6em; }
+            h3 { font-size: 1.3em; }
+
+            .service-item .icon {
+                font-size: 3em;
+            }
+
+            .gallery-item img {
+                height: 180px;
+            }
+            .gallery-item .overlay-text {
+                font-size: 1.4em;
+            }
+
+            .testimonial-item .client-photo {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">WINE & DINE</div>
+        <ul class="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <!-- <h1>Your Vision, Our Expertise, Unforgettable Events!</h1> -->
+            
+            <a href="#contact" class="cta-button">Plan Your Dream Event ✨</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="service-grid">
+                <div class="service-item">
+                    <div class="icon">💍</div> <h3>Weddings</h3>
+                    <p>From intimate ceremonies to grand celebrations, we craft your perfect day.</p>
+                </div>
+                <div class="service-item">
+                    <div class="icon">🎂</div> <h3>Birthdays</h3>
+                    <p>Memorable parties for all ages, designed with fun and flair.</p>
+                </div>
+                <div class="service-item">
+                    <div class="icon">🏢</div> <h3>Corporate Events</h3>
+                    <p>Professional and impactful events that leave a lasting impression.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2>Our Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="elee.jpg" alt="Elegant Wedding">
+                    <div class="overlay"><span class="overlay-text">Elegant Wedding</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="birth.jpg" alt="Vibrant Birthday">
+                    <div class="overlay"><span class="overlay-text">Vibrant Birthday</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="gala.jpg" alt="Corporate Gala">
+                    <div class="overlay"><span class="overlay-text">Corporate Gala</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="theme.jpg" alt="Themed Party">
+                    <div class="overlay"><span class="overlay-text">Themed Party</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="anni.jpg" alt="Anniversary Celebration">
+                    <div class="overlay"><span class="overlay-text">Anniversary Celebration</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="product.jpg" alt="Product Launch">
+                    <div class="overlay"><span class="overlay-text">Product Launch</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say !</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-item">
+                    <img src="dash.jpg" alt="Client 1" class="client-photo">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Dream Events made our wedding day absolutely perfect! Every detail was handled flawlessly."</p>
+                    <span class="client-name">Arzoo</span>
+                </div>
+                <div class="testimonial-item">
+                    <img src="ayesha.jpg" alt="Client 2" class="client-photo">
+                    <div class="stars">⭐⭐⭐⭐</div>
+                    <p>"I’ll never forget my graduation celebration. The photo booth, the stage setup, and even the personalized cupcakes were all top-notch!"</p>
+                    <span class="client-name">Sara K., Islamabad</span>
+                </div>
+                <div class="testimonial-item">
+                    <img src="ayes.jpg" alt="Client 3" class="client-photo">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"They turned my birthday vision into a stunning reality. Highly recommend their professional service!"</p>
+                    <span class="client-name">Ayesha</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-cta" id="contact">
+        <div class="container">
+            <h2>Ready to Plan Together?</h2>
+            <a href="contact.html" class="cta-button">Let's Connect!</a>
+        </div>
+    </section>
+
+      <footer>
+        <div class="footer-container">
+            <div class="footer-section about">
+                <h3>WINE & DINE</h3>
+                <div class="divider"></div>
+                <p>
+                    WINE & DINE specializes in Event Management, Catering, Photography, and PR services.
+                    We make weddings, corporate events, and parties unforgettable with our expertise.
+                </p>
+            </div>
+
+            <div class="footer-section posts">
+                <h3>Recent Posts</h3>
+                <div class="divider"></div>
+                <ul>
+                    <li><a href="hosting wedding.html">How to Host a Perfect Wedding</a></li>
+                    <li><a href="#">Corporate Event Ideas</a></li>
+                    <li><a href="#">Themed Birthday Parties</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <div class="divider"></div>
+                <img width="20" height="20" src="https://img.icons8.com/offices/30/marker.png" alt="marker" />
+                <span> Lahore, Pakistan</span><br>
+                <img width="20" height="20" src="phone.jpeg" alt="phone--v1" />
+                <span> +92 300 123 4567</span><br>
+                <img width="20" height="20" src="email.jpeg" alt="new-post" />
+                <span>info@WINE&DINE.com</span>
+            </div>
+
+            <div class="footer-section qr-code">
+                <img src="qr.jpeg" alt="QR Code">
+                <p>Follow Us on Instagram</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 WINE & DINE | All rights reserved by HIRA & ARZOO</p>
+        </div>
+    </footer>
+
+</body>
+</html>

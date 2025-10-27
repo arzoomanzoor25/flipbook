@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Dream Event Planners</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* Updated color palette */
+            --light-lavender: #D4D0E4; /* New light shade */
+            --deep-plum: #47306B; /* New dark shade */
+            --white: #ffffff;
+            --light-gold: #f9e5c1; /* Kept for accent */
+            --light-beige: #fef8f0; /* Kept for overall background subtle variation */
+            --shadow: rgba(0, 0, 0, 0.1);
+            --sparkle-shadow: rgba(71, 48, 107, 0.2); /* Shadow based on deep-plum */
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--deep-plum); /* Main text color updated */
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light-lavender); /* Default body background */
+        }
+
+        /* --- Utility Classes & Base Styles --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-plum); /* Heading color updated */
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1 { font-size: 3.5em; margin-top: 40px; }
+        h2 { font-size: 2.8em; }
+        h3 { font-size: 1.8em; }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--deep-plum); /* Link color updated */
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--light-lavender); /* Link hover color updated */
+        }
+ /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px; /* Increased padding for more elegance */
+            background-color: rgba(71, 48, 107, 0.9); /* Deep plum with slight transparency for depth */
+            box-shadow: 0 6px 20px var(--shadow-dark); /* Stronger, softer shadow */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px); /* Frosted glass effect (modern browsers) */
+            border-bottom: 1px solid rgba(217, 208, 228, 0.1); /* Very subtle border for definition */
+        }
+
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1em; /* Slightly larger logo */
+            font-weight: bold;
+            color: var(--light-lavender); /* Light lavender for logo */
+            transition: color 0.3s ease, text-shadow 0.3s ease; /* Smooth transition for logo color and shadow */
+            text-shadow: 0 0 5px var(--light-lavender); /* Initial subtle glow */
+            animation: glitter 2s infinite alternate; /* Apply glitter animation */
+            letter-spacing: 1px; /* Add slight letter spacing for elegance */
+        }
+
+        @keyframes glitter {
+            0% {
+                text-shadow: 0 0 8px var(--light-lavender), 0 0 15px var(--light-lavender);
+            }
+            50% {
+                text-shadow: 0 0 15px var(--light-lavender), 0 0 25px var(--light-lavender), 0 0 35px var(--light-lavender);
+            }
+            100% {
+                text-shadow: 0 0 8px var(--light-lavender), 0 0 15px var(--light-lavender);
+            }
+        }
+
+        .navbar .logo:hover {
+            color: var(--text-light); /* Brighter white on hover for logo */
+            text-shadow: 0 0 10px var(--text-light), 0 0 20px var(--text-light), 0 0 30px var(--text-light); /* More pronounced glow on hover */
+            animation: none; /* Stop glitter on hover if you prefer a steady glow */
+        }
+
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-links li {
+            margin-left: 40px; /* More space between links */
+        }
+
+        .navbar-links a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--light-lavender); /* Light lavender for navbar links */
+            padding: 10px 15px; /* Added vertical padding for a larger hit area */
+            position: relative;
+            overflow: hidden; /* Important for background effects */
+            transition: color 0.3s ease, transform 0.2s ease; /* Smooth text color and slight transform transition */
+            border-radius: 8px; /* Rounded corners for the background effect */
+        }
+
+        .navbar-links a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--light-lavender); /* Light lavender background */
+            transform: scaleX(0); /* Start hidden, scaled horizontally */
+            transform-origin: left; /* Scale from the left */
+            transition: transform 0.3s ease-out; /* Smooth expansion */
+            z-index: -1; /* Place behind text */
+            border-radius: 8px; /* Match link border-radius */
+            opacity: 0.2; /* Subtle background opacity */
+        }
+
+        .navbar-links a:hover {
+            color: var(--deep-plum); /* Change text color to deep plum on hover */
+            transform: translateY(-2px); /* Slight lift effect on hover */
+        }
+
+        .navbar-links a:hover::before {
+            transform: scaleX(1); /* Expand background on hover */
+            opacity: 0.5; /* Increase background opacity on hover */
+        }
+
+        /* Optional: Active link styling (e.g., for the current page) */
+        .navbar-links a.active {
+            color: var(--deep-plum); /* Text color plum when active */
+            background-color: var(--light-lavender); /* Light lavender background when active */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for active state */
+            transform: translateY(-1px); /* Slightly lifted */
+        }
+
+        .navbar-links a.active::before {
+            /* Hide the ::before element for active state as background is directly set */
+            display: none;
+        }
+
+        /* --- Buttons (reused/adapted) --- */
+        .cta-button {
+            background-color: var(--light-gold); /* Button background */
+            color: var(--deep-plum); /* Button text color updated */
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px var(--shadow);
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cta-button:hover {
+            background-color: var(--light-lavender); /* Button hover background updated */
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .background-light-lavender { /* New class for sections */
+            background-image: url('https://i.pinimg.com/736x/ee/0f/0f/ee0f0f9cd732e3e9a7d5e5eb3d3e40ff.jpg');
+            background-size: cover;
+        }
+
+        .background-white {
+            background-color: var(--white);
+        }
+
+        /* --- Event Categories --- */
+        .event-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        .category-item {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .category-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-item .icon {
+            font-size: 4em;
+            color: var(--deep-plum); /* Icon color updated */
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .category-item:hover .icon {
+            color: var(--sparkle-shadow); /* Icon hover color updated */
+        }
+
+        .category-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.7em;
+            margin-bottom: 10px;
+            color: var(--deep-plum); /* Category heading color updated */
+        }
+
+        /* --- Service Packages --- */
+        .service-packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .package-card {
+            background-color: var(--white);
+            border: 2px solid var(--light-lavender); /* Package border updated */
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow);
+            padding: 30px;
+            text-align: left;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border-color: var(--deep-plum); /* Package border hover color updated */
+        }
+
+        .package-card.premium {
+            border-color: var(--deep-plum); /* Premium highlight updated */
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px var(--deep-plum); /* More pronounced shadow for premium */
+            z-index: 10;
+        }
+
+        .package-card.premium:hover {
+            transform: translateY(-12px) scale(1.06);
+        }
+
+        .package-label {
+            position: absolute;
+            top: -15px;
+            right: 15px;
+            background-color: var(--deep-plum); /* Label background updated */
+            color: var(--white); /* Label text updated */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .package-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2em;
+            color: var(--deep-plum); /* Package heading color updated */
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .package-card .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            font-weight: bold;
+            color: var(--deep-plum); /* Price color kept as accent */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .package-card .price span {
+            font-size: 0.5em;
+            vertical-align: super;
+        }
+
+        .package-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .package-card ul li {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: var(--deep-plum); /* List item text color updated */
+        }
+
+        .package-card ul li i {
+            color: var(--sparkle-shadow); /* Checkmark color updated to gold accent */
+            margin-right: 10px;
+        }
+
+        .package-card .cta-button {
+            width: fit-content;
+            margin: 0 auto;
+            margin-top: auto;
+        }
+
+        /* --- Decor Styles --- */
+        .decor-styles {
+            padding: 80px 0;
+            background-color: var(--light-lavender); /* Decor section background updated */
+        }
+
+        .decor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .decor-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        .decor-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .decor-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .decor-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(71, 48, 107, 0.7); /* Deep Plum overlay updated */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .decor-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .decor-item .overlay-text {
+            color: var(--white); /* Overlay text color updated */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 1.5em;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .decor-item:hover .overlay-text {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 3em; }
+            h2 { font-size: 2.4em; }
+            h3 { font-size: 1.6em; }
+
+            .event-categories-grid, .service-packages-grid, .decor-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .package-card.premium {
+                transform: scale(1.02);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .navbar-links {
+                margin-top: 15px;
+                flex-direction: column;
+                width: 100%;
+            }
+            .navbar-links li {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar-links a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            h3 { font-size: 1.5em; }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .event-categories-grid, .service-packages-grid, .decor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.premium {
+                transform: none;
+            }
+            .package-card.premium:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.8em; }
+            h3 { font-size: 1.3em; }
+
+            .category-item .icon {
+                font-size: 3.5em;
+            }
+            .package-card .price {
+                font-size: 2.5em;
+            }
+        }
+
+        /* Footer */
+footer {
+    background-color: var(--deep-plum); /* Changed to deep plum for a luxurious, dark footer */
+    color: var(--text-light); /* Light text on dark background */
+    padding: 3.5rem 1rem; /* Increased padding for a more substantial feel */
+    position: relative; /* Needed for any potential absolute positioning of elements like patterns */
+    overflow: hidden; /* Ensures no overflow from subtle background elements */
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem; /* Increased gap for more distinct sections */
+    max-width: 1300px; /* Slightly wider max-width for more content space */
+    margin: 0 auto;
+    position: relative;
+    z-index: 1; /* Ensures content is above any background effects */
+}
+
+.footer-section {
+    flex: 1 1 calc(25% - 3rem); /* Adjusted flex for new gap */
+    min-width: 250px; /* Increased min-width for better readability on smaller screens */
+    padding: 15px; /* Added internal padding to sections */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    border-radius: 10px; /* Rounded corners for the sections */
+    background-color: rgba(255, 255, 255, 0.05); /* Very subtle transparent white background for cards within footer */
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* For the sheen effect */
+    overflow: hidden; /* For the sheen effect */
+}
+
+.footer-section:hover {
+    transform: translateY(-5px); /* Slight lift on hover */
+    background-color: rgba(255, 255, 255, 0.1); /* Slightly more opaque on hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+}
+
+/* Sheen effect for footer sections */
+.footer-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Start off-screen to the left */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent); /* Subtle white sheen */
+    transition: left 0.7s ease-out; /* Control the speed of the sparkle */
+}
+
+.footer-section:hover::before {
+    left: 100%; /* Move across to the right on hover */
+}
+
+.footer-section h3 {
+    font-family: 'Playfair Display', serif; /* Use heading font for footer headings */
+    color: var(--light-lavender); /* Light lavender for footer headings */
+    margin-bottom: 0.8rem;
+    font-size: 1.5em; /* Larger, more prominent headings */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.footer-section .divider {
+    width: 70px; /* Wider divider */
+    height: 3px; /* Thicker divider */
+    background: var(--light-lavender); /* Light lavender divider */
+    margin-bottom: 1.5rem; /* More space */
+    border-radius: 2px; /* Soften edges */
+}
+
+.footer-section p,
+.footer-section ul,
+.footer-section span { /* Added span for contact details */
+    color: var(--text-light); /* Ensure light text for all content */
+    font-size: 1rem; /* Slightly larger font */
+    line-height: 1.7; /* Increased line height for readability */
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.8rem; /* More space between list items */
+}
+
+.footer-section ul li a {
+    color: var(--text-light); /* Light text for footer links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+    padding-bottom: 3px; /* Space for underline effect */
+}
+
+.footer-section ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--light-lavender); /* Light lavender underline */
+    transition: width 0.3s ease-out;
+}
+
+.footer-section ul li a:hover {
+    color: var(--light-lavender); /* Highlight on hover with lavender */
+}
+
+.footer-section ul li a:hover::after {
+    width: 100%; /* Expand underline on hover */
+}
+
+.footer-section.contact img {
+    filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(180deg) brightness(120%) contrast(100%); /* Make icons light */
+    vertical-align: middle;
+    margin-right: 8px; /* Space between icon and text */
+}
+
+.footer-section.qr-code {
+    display: flex; /* Use flexbox for QR section */
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    justify-content: center; /* Center content vertically */
+    text-align: center;
+}
+.footer-section.qr-code img {
+    max-width: 140px; /* Larger QR code */
+    height: auto;
+    margin-bottom: 1.5rem; /* More space */
+    border-width: 4px; /* Thicker border */
+    border-style: solid;
+    border-color: var(--light-lavender); /* Light lavender border */
+    box-shadow: 0 0 15px rgba(217, 208, 228, 0.3); /* Subtle glow around QR code */
+    border-radius: 5px; /* Slight rounding for the QR code border */
+}
+.footer-section.qr-code p {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--light-lavender); /* Light lavender text for QR prompt */
+}
+
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3.5rem; /* Increased margin for separation */
+    padding-top: 1.5rem; /* Increased padding */
+    border-top: 1px solid rgba(217, 208, 228, 0.2); /* Lighter, more subtle border */
+    font-size: 0.95rem; /* Slightly larger font */
+    color: rgba(255, 255, 255, 0.7); /* Slightly transparent white for copyright */
+}
+
+/* Background radial gradients for the footer itself */
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(217, 208, 228, 0.05), transparent 70%),
+                radial-gradient(circle at 90% 80%, rgba(217, 208, 228, 0.05), transparent 70%); /* Subtle radial gradients */
+    z-index: 0;
+}
+
+
+/* Responsive Design */
+@media screen and (max-width: 992px) {
+    .footer-container {
+        gap: 2rem;
+    }
+    .footer-section {
+        flex: 1 1 calc(50% - 2rem);
+        min-width: unset; /* Allow flexibility */
+    }
+    .footer-section h3 {
+        font-size: 1.3em;
+    }
+    .footer-section .divider {
+        margin-bottom: 1rem;
+    }
+    .footer-section.qr-code img {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 3rem 0.5rem;
+    }
+    .footer-container {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 0 15px; /* Add padding to container on small screens */
+    }
+
+    .footer-section {
+        min-width: 100%;
+        text-align: center;
+    }
+    .footer-section .divider {
+        margin: 0.8rem auto 1.2rem auto; /* Center divider on mobile */
+    }
+    .footer-section.contact img {
+        margin-right: 5px;
+    }
+    .footer-section.qr-code img {
+        max-width: 100px;
+    }
+    .footer-section h3 {
+        font-size: 1.2em;
+    }
+    .footer-section p, .footer-section ul, .footer-section span { /* Added span */
+        font-size: 0.9rem;
+    }
+    .footer-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-section h3 {
+        font-size: 1.1em;
+    }
+    .footer-section p, .footer-section ul li, .footer-section span { /* Added span */
+        font-size: 0.85rem;
+    }
+    .footer-section ul li a::after {
+        height: 0.5px; /* Thinner underline on very small screens */
+    }
+}
+
+        /* Responsive Design */
+        @media screen and (max-width: 992px) {
+            h1 { font-size: 3em; }
+            h2 { font-size: 2.4em; }
+            h3 { font-size: 1.6em; }
+
+            .hero {
+                min-height: 70vh;
+                padding: 100px 20px;
+            }
+            .hero h1 { font-size: 3.5em; }
+            .hero p { font-size: 1.2em; }
+
+            .service-grid, .gallery-grid, .testimonial-grid {
+                gap: 30px;
+            }
+
+            .service-item, .gallery-item, .testimonial-item {
+                padding: 30px;
+            }
+            .testimonial-item {
+                flex: 1 1 calc(50% - 30px);
+            }
+            .gallery-item img {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+            }
+            .navbar .logo {
+                font-size: 1.8em;
+            }
+            .navbar-links {
+                margin-top: 15px;
+                flex-direction: column;
+                width: 100%;
+            }
+            .navbar-links li {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar-links a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .hero {
+                padding: 80px 15px;
+                min-height: 60vh;
+            }
+            .hero h1 {
+                font-size: 2.8em;
+            }
+            .hero p {
+                font-size: 1.1em;
+            }
+            .hero .cta-button {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+
+            .service-grid, .gallery-grid, .testimonial-grid {
+                gap: 20px;
+                padding: 15px;
+            }
+
+            .service-item, .gallery-item, .testimonial-item {
+                min-width: unset;
+                flex: 1 1 calc(100% - 20px);
+            }
+            .gallery-item img {
+                height: 200px;
+            }
+
+            .services h2,
+            .gallery h2,
+            .testimonials h2,
+            .contact-cta h2 {
+                font-size: 2.2em;
+                margin-bottom: 30px;
+            }
+
+            .contact-cta .cta-button {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .footer-section {
+                min-width: 100%;
+                text-align: center; /* Center footer sections on mobile */
+            }
+            .footer-section .divider {
+                margin: 0.8rem auto 1.2rem auto; /* Center divider on mobile */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 15px;
+                min-height: 50vh;
+            }
+            .hero h1 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+            .hero p {
+                font-size: 0.95em;
+                margin-bottom: 25px;
+            }
+
+            .hero .cta-button,
+            .contact-cta .cta-button {
+                font-size: 0.9em;
+                padding: 10px 20px;
+            }
+
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.6em; }
+            h3 { font-size: 1.3em; }
+
+            .service-item .icon {
+                font-size: 3em;
+            }
+
+            .gallery-item img {
+                height: 180px;
+            }
+            .gallery-item .overlay-text {
+                font-size: 1.4em;
+            }
+
+            .testimonial-item .client-photo {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">WINE & DINE</div>
+        <ul class="navbar-links">
+            <li><a href="index.html.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Our Tailored Event Services</h1>
+
+        <section class="background-light-lavender">
+            <div class="container">
+                <h2>What We Offer</h2>
+                <div class="event-categories-grid">
+                    <div class="category-item">
+                        <div class="icon"><i class="fas fa-ring"></i></div>
+                        <h3>Weddings</h3>
+                        <p>From intimate ceremonies to grand receptions, we craft your perfect day.</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="icon"><i class="fas fa-birthday-cake"></i></div>
+                        <h3>Birthdays & Anniversaries</h3>
+                        <p>Celebrate life's milestones with unique and joyful gatherings.</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Corporate Events</h3>
+                        <p>Professional planning for conferences, launches, and corporate celebrations.</p>
+                    </div>
+                    <div class="category-item">
+                        <div class="icon"><i class="fas fa-cocktail"></i></div>
+                        <h3>Social Gatherings</h3>
+                        <p>Any reason to celebrate, from galas to themed parties, we've got you covered.</p>
+                    </div>
+                   <div class="category-item">
+    <div class="icon"><i class="fas fa-handshake"></i></div>
+    <h3>Conferences & Seminars</h3>
+    <p>Seamlessly organized professional events for impactful knowledge sharing and networking.</p>
+</div>
+
+<div class="category-item">
+    <div class="icon"><i class="fas fa-champagne-glasses"></i></div>
+    <h3>Galas & Fundraisers</h3>
+    <p>Host elegant and impactful galas or fundraisers to achieve your charitable goals.</p>
+</div>
+
+<div class="category-item">
+    <div class="icon"><i class="fas fa-baby-carriage"></i></div>
+    <h3>Baby Showers & Gender Reveals</h3>
+    <p>Celebrate new beginnings with charming and memorable baby showers and gender reveal parties.</p>
+</div>
+  <div class="category-item">
+                        <div class="icon"><i class="fas fa-star"></i></div>
+                        <h3>Custom Events</h3>
+                        <p>Have a unique idea? We'll bring your extraordinary vision to life.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section class="background-white">
+            <div class="container">
+                <h2>Our Flexible Service Packages</h2>
+                <div class="service-packages-grid">
+                    <div class="package-card">
+                        <div class="package-label">Basic</div>
+                        <h3>Consultation & Coordination</h3>
+                        <div class="price"><span>$</span>999</div>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Initial Planning Consultation</li>
+                            <li><i class="fas fa-check-circle"></i> Venue Selection Assistance</li>
+                            <li><i class="fas fa-check-circle"></i> Vendor Recommendations</li>
+                            <li><i class="fas fa-check-circle"></i> Day-of Coordination</li>
+                            <li><i class="fas fa-check-circle"></i> Basic Timeline Creation</li>
+                        </ul>
+                        <a href="#" class="cta-button">Choose Basic</a>
+                    </div>
+
+                    <div class="package-card premium">
+                        <div class="package-label">Popular Choice</div>
+                        <h3>Full-Service Planning</h3>
+                        <div class="price"><span>$</span>2499</div>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Comprehensive Planning & Design</li>
+                            <li><i class="fas fa-check-circle"></i> Budget Management</li>
+                            <li><i class="fas fa-check-circle"></i> Detailed Vendor Management</li>
+                            <li><i class="fas fa-check-circle"></i> Full Event Styling & Decor</li>
+                            <li><i class="fas fa-check-circle"></i> On-site Event Management</li>
+                            <li><i class="fas fa-check-circle"></i> Post-Event Follow-up</li>
+                            <li><i class="fas fa-check-circle"></i> Guest List & RSVP Tracking</li>
+                        </ul>
+                        <a href="#" class="cta-button">Select Full-Service</a>
+                    </div>
+
+                    <div class="package-card">
+                        <div class="package-label">Luxury</div>
+                        <h3>Bespoke Event Creation</h3>
+                        <div class="price"><span>$</span>4999</div>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Custom Concept Development</li>
+                            <li><i class="fas fa-check-circle"></i> Elite Vendor Sourcing</li>
+                            <li><i class="fas fa-check-circle"></i> Exclusive Access & Bookings</li>
+                            <li><i class="fas fa-check-circle"></i> Personalized Concierge Service</li>
+                            <li><i class="fas fa-check-circle"></i> Multi-day Event Coordination</li>
+                            <li><i class="fas fa-check-circle"></i> Travel & Accommodation Liaison</li>
+                        </ul>
+                        <a href="#" class="cta-button">Explore Luxury</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section class="decor-styles background-white">
+            <div class="container">
+                <h2>Explore Our Decor Styles</h2>
+                <div class="decor-grid">
+                    <div class="decor-item">
+                        <img src="https://i.pinimg.com/736x/40/69/4b/40694be32fa0bb0d9802aca15f9a025a.jpg" alt="Elegant Classic Decor">
+                        <div class="overlay">
+                            <div class="overlay-text">Elegant Classic</div>
+                        </div>
+                    </div>
+                    <div class="decor-item">
+                        <img src="https://i.pinimg.com/1200x/95/a7/8d/95a78dc453612cbe2453ee750ce74552.jpg" alt="Modern Minimalist Decor">
+                        <div class="overlay">
+                            <div class="overlay-text">Modern Minimalist</div>
+                        </div>
+                    </div>
+                    <div class="decor-item">
+                        <img src="https://i.pinimg.com/736x/b5/d6/69/b5d6699698a8e7e8eddb59b09e1f8e0b.jpg" alt="Bohemian Chic Decor">
+                        <div class="overlay">
+                            <div class="overlay-text">Bohemian Chic</div>
+                        </div>
+                    </div>
+                    <div class="decor-item">
+                        <img src="https://i.pinimg.com/1200x/7b/52/8e/7b528ec64dc79bd47ad3e8dd442b49a1.jpg" alt="Whimsical Fairytale Decor">
+                        <div class="overlay">
+                            <div class="overlay-text">Whimsical Fairytale</div>
+                        </div>
+                    </div>
+                    <div class="decor-item">
+                        <img src="https://i.pinimg.com/1200x/cb/85/85/cb85856963447e65b0bfbfe7d66ee8c8.jpg" alt="Rustic Charm Decor">
+                        <div class="overlay">
+                            <div class="overlay-text">Rustic Charm</div>
+                        </div>
+                    </div>
+                    <div class="decor-item">
+                        <img src="https://i.pinimg.com/736x/3c/24/77/3c2477c450df3ff652765f8d4fd1bbd2.jpg" alt="Glamorous Luxury Decor">
+                        <div class="overlay">
+                            <div class="overlay-text">Glamorous Luxury</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section about">
+                <h3>WINE & DINE</h3>
+                <div class="divider"></div>
+                <p>
+                    WINE & DINE specializes in Event Management, Catering, Photography, and PR services.
+                    We make weddings, corporate events, and parties unforgettable with our expertise.
+                </p>
+            </div>
+
+            <div class="footer-section posts">
+                <h3>Recent Posts</h3>
+                <div class="divider"></div>
+                <ul>
+                    <li><a href="hosting wedding.html">How to Host a Perfect Wedding</a></li>
+                    <li><a href="#">Corporate Event Ideas</a></li>
+                    <li><a href="#">Themed Birthday Parties</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <div class="divider"></div>
+                <img width="20" height="20" src="https://img.icons8.com/offices/30/marker.png" alt="marker" />
+                <span> Lahore, Pakistan</span><br>
+                <img width="20" height="20" src="phone.jpeg" alt="phone--v1" />
+                <span> +92 300 123 4567</span><br>
+                <img width="20" height="20" src="email.jpeg" alt="new-post" />
+                <span>info@WINE&DINE.com</span>
+            </div>
+
+            <div class="footer-section qr-code">
+                <img src="qr.jpeg" alt="QR Code">
+                <p>Follow Us on Instagram</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 WINE & DINE | All rights reserved by HIRA & ARZOO</p>
+        </div>
+    </footer>
+</body>
+</html>
+</head>

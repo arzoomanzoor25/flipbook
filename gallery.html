@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Gallery - Dream Event Planners</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+   --primary-dark: #47306B; /* Darker shade, suitable for text, main elements */
+   --light-lavender: #D9D0E4; /* Lighter shade, for backgrounds, accents */
+   --white: #ffffff;
+   --shadow: rgba(0, 0, 0, 0.1);
+   --deep-plum: #2D1E40; /* A new, deeper plum color for the footer */
+   --text-light: #f4f4f4; /* A light text color for better contrast on dark backgrounds */
+}
+
+body {
+    /* background-image: url('https://i.pinimg.com/73x/c2/8f/5a/c28f5a5537ebaf4ce0103a42176f5ff8.jpg'); 
+   background-size: cover; */
+   font-family: 'Raleway', sans-serif;
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   color: var(--primary-dark); /* Main text color */
+   line-height: 1.6;
+   overflow-x: hidden;
+   background-color: var(--white); /* White background for the page */
+}
+
+/* --- Utility Classes & Base Styles --- */
+.container {
+   max-width: 1200px;
+   margin: 0 auto;
+   padding: 20px;
+}
+
+h1, h2 {
+   font-family: 'Playfair Display', serif;
+   color: var(--primary-dark); /* Headings in primary dark */
+   margin-bottom: 20px;
+   text-align: center;
+}
+
+h1 { font-size: 3.5em; margin-top: 40px; }
+h2 { font-size: 2.8em; }
+
+a {
+   text-decoration: none;
+   color: var(--primary-dark);
+   transition: color 0.3s ease;
+}
+
+a:hover {
+   color: var(--light-lavender); /* Link hover color */
+}
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px; /* Increased padding for more elegance */
+            background-color: rgba(71, 48, 107, 0.9); /* Deep plum with slight transparency for depth */
+            box-shadow: 0 6px 20px var(--shadow-dark); /* Stronger, softer shadow */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px); /* Frosted glass effect (modern browsers) */
+            border-bottom: 1px solid rgba(217, 208, 228, 0.1); /* Very subtle border for definition */
+        }
+
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1em; /* Slightly larger logo */
+            font-weight: bold;
+            color: var(--light-lavender); /* Light lavender for logo */
+            transition: color 0.3s ease, text-shadow 0.3s ease; /* Smooth transition for logo color and shadow */
+            text-shadow: 0 0 5px var(--light-lavender); /* Initial subtle glow */
+            animation: glitter 2s infinite alternate; /* Apply glitter animation */
+            letter-spacing: 1px; /* Add slight letter spacing for elegance */
+        }
+
+        @keyframes glitter {
+            0% {
+                text-shadow: 0 0 8px var(--light-lavender), 0 0 15px var(--light-lavender);
+            }
+            50% {
+                text-shadow: 0 0 15px var(--light-lavender), 0 0 25px var(--light-lavender), 0 0 35px var(--light-lavender);
+            }
+            100% {
+                text-shadow: 0 0 8px var(--light-lavender), 0 0 15px var(--light-lavender);
+            }
+        }
+
+        .navbar .logo:hover {
+            color: var(--text-light); /* Brighter white on hover for logo */
+            text-shadow: 0 0 10px var(--text-light), 0 0 20px var(--text-light), 0 0 30px var(--text-light); /* More pronounced glow on hover */
+            animation: none; /* Stop glitter on hover if you prefer a steady glow */
+        }
+
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-links li {
+            margin-left: 40px; /* More space between links */
+        }
+
+        .navbar-links a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--light-lavender); /* Light lavender for navbar links */
+            padding: 10px 15px; /* Added vertical padding for a larger hit area */
+            position: relative;
+            overflow: hidden; /* Important for background effects */
+            transition: color 0.3s ease, transform 0.2s ease; /* Smooth text color and slight transform transition */
+            border-radius: 8px; /* Rounded corners for the background effect */
+        }
+
+        .navbar-links a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--light-lavender); /* Light lavender background */
+            transform: scaleX(0); /* Start hidden, scaled horizontally */
+            transform-origin: left; /* Scale from the left */
+            transition: transform 0.3s ease-out; /* Smooth expansion */
+            z-index: -1; /* Place behind text */
+            border-radius: 8px; /* Match link border-radius */
+            opacity: 0.2; /* Subtle background opacity */
+        }
+
+        .navbar-links a:hover {
+            color: var(--deep-plum); /* Change text color to deep plum on hover */
+            transform: translateY(-2px); /* Slight lift effect on hover */
+        }
+
+        .navbar-links a:hover::before {
+            transform: scaleX(1); /* Expand background on hover */
+            opacity: 0.5; /* Increase background opacity on hover */
+        }
+
+        /* Optional: Active link styling (e.g., for the current page) */
+        .navbar-links a.active {
+            color: var(--deep-plum); /* Text color plum when active */
+            background-color: var(--light-lavender); /* Light lavender background when active */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for active state */
+            transform: translateY(-1px); /* Slightly lifted */
+        }
+
+        .navbar-links a.active::before {
+            /* Hide the ::before element for active state as background is directly set */
+            display: none;
+        }
+
+/* --- Gallery Section --- */
+.gallery-section {
+   padding: 60px 0 80px 0;
+}
+
+/* --- Categories Filter (CSS Only) --- */
+.category-filter {
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   margin-bottom: 40px;
+   gap: 15px;
+   padding: 0 20px;
+}
+
+.category-filter label {
+   background-color: var(--light-lavender); /* Button background */
+   color: var(--primary-dark); /* Button text */
+   font-family: 'Montserrat', sans-serif;
+   padding: 10px 20px;
+   border-radius: 30px;
+   cursor: pointer;
+   transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+   box-shadow: 0 2px 5px var(--shadow);
+   font-weight: 600;
+}
+
+.category-filter label:hover {
+   background-color: var(--primary-dark); /* Button hover background */
+   color: var(--white); /* Button hover text */
+   transform: translateY(-2px);
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Hide the radio inputs */
+.category-filter input[type="radio"] {
+   display: none;
+}
+
+/* Style for checked label */
+.category-filter input[type="radio"]:checked + label { /* Corrected selector */
+   background-color: var(--primary-dark); /* Checked button background */
+   color: var(--white); /* Checked button text */
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+   transform: scale(1.02);
+}
+
+/* --- Image Grid --- */
+.image-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+   gap: 20px;
+   padding: 20px;
+   transition: all 0.5s ease-in-out;
+}
+
+.grid-item {
+   position: relative;
+   overflow: hidden;
+   border-radius: 8px;
+   box-shadow: 0 4px 10px var(--shadow);
+   border: 2px solid var(--light-lavender); /* Elegant border frames */
+   aspect-ratio: 1 / 1;
+   opacity: 1;
+   transform: scale(1);
+   transition: all 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Added transition for box-shadow */
+}
+
+.grid-item img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   display: block;
+   transition: transform 0.4s ease;
+}
+
+.grid-item:hover {
+   transform: scale(1.08);
+   box-shadow: 0 0 15px 5px var(--primary-dark); /* Glow effect */
+}
+
+.grid-item .overlay {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background-color: rgba(71, 48, 107, 0.6); /* Overlay color (primary-dark with transparency) */
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   opacity: 0;
+   transition: opacity 0.3s ease;
+}
+
+.grid-item:hover .overlay {
+   opacity: 1;
+}
+
+.grid-item .overlay-text {
+   color: var(--white); /* Overlay text color */
+   font-family: 'Montserrat', sans-serif;
+   font-weight: bold;
+   font-size: 1.4em;
+   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+   transform: translateY(10px);
+   transition: transform 0.3s ease, opacity 0.3s ease;
+   opacity: 0;
+}
+
+.grid-item:hover .overlay-text {
+   transform: translateY(0);
+   opacity: 1;
+}
+
+/* --- CSS-Only Lightbox Preview --- */
+.lightbox-target {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: rgba(0, 0, 0, 0.8);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   z-index: 1001;
+   visibility: hidden;
+   opacity: 0;
+   transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox-target:target {
+   visibility: visible;
+   opacity: 1;
+}
+
+.lightbox-target img {
+   max-width: 90%;
+   max-height: 90%;
+   border-radius: 8px;
+   box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+   animation: fadeInScale 0.3s ease-out;
+}
+
+.lightbox-close {
+   position: absolute;
+   top: 20px;
+   right: 20px;
+   color: var(--white);
+   font-size: 2.5em;
+   text-decoration: none;
+   cursor: pointer;
+   transition: color 0.3s ease;
+}
+
+.lightbox-close:hover {
+   color: var(--light-lavender); /* Lightbox close button hover */
+}
+
+@keyframes fadeInScale {
+   from { opacity: 0; transform: scale(0.9); }
+   to { opacity: 1; transform: scale(1); }
+}
+
+
+
+
+/* Filtering logic - using JavaScript is more robust for complex filtering, 
+   but for simple show/hide based on radio buttons, CSS can work.
+   However, this CSS filtering logic needs accompanying JS to actually hide/show items.
+   For now, the structure will just keep all items visible until JS is added.
+*/
+/*
+#filterAll:checked ~ .image-grid,
+#filterWedding:checked ~ .image-grid,
+#filterBirthday:checked ~ .image-grid,
+#filterCorporate:checked ~ .image-grid,
+#filterOther:checked ~ .image-grid {
+    display: grid;
+}
+*/
+
+
+/* Footer */
+footer {
+    background-color: var(--deep-plum); /* Changed to deep plum for a luxurious, dark footer */
+    color: var(--text-light); /* Light text on dark background */
+    padding: 3.5rem 1rem; /* Increased padding for a more substantial feel */
+    position: relative; /* Needed for any potential absolute positioning of elements like patterns */
+    overflow: hidden; /* Ensures no overflow from subtle background elements */
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem; /* Increased gap for more distinct sections */
+    max-width: 1300px; /* Slightly wider max-width for more content space */
+    margin: 0 auto;
+    position: relative;
+    z-index: 1; /* Ensures content is above any background effects */
+}
+
+.footer-section {
+    flex: 1 1 calc(25% - 3rem); /* Adjusted flex for new gap */
+    min-width: 250px; /* Increased min-width for better readability on smaller screens */
+    padding: 15px; /* Added internal padding to sections */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    border-radius: 10px; /* Rounded corners for the sections */
+    background-color: rgba(255, 255, 255, 0.05); /* Very subtle transparent white background for cards within footer */
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* For the sheen effect */
+    overflow: hidden; /* For the sheen effect */
+}
+
+.footer-section:hover {
+    transform: translateY(-5px); /* Slight lift on hover */
+    background-color: rgba(255, 255, 255, 0.1); /* Slightly more opaque on hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); /* Enhanced shadow on hover */
+}
+
+/* Sheen effect for footer sections */
+.footer-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Start off-screen to the left */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent); /* Subtle white sheen */
+    transition: left 0.7s ease-out; /* Control the speed of the sparkle */
+}
+
+.footer-section:hover::before {
+    left: 100%; /* Move across to the right on hover */
+}
+
+.footer-section h3 {
+    font-family: 'Playfair Display', serif; /* Use heading font for footer headings */
+    color: var(--light-lavender); /* Light lavender for footer headings */
+    margin-bottom: 0.8rem;
+    font-size: 1.5em; /* Larger, more prominent headings */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.footer-section .divider {
+    width: 70px; /* Wider divider */
+    height: 3px; /* Thicker divider */
+    background: var(--light-lavender); /* Light lavender divider */
+    margin-bottom: 1.5rem; /* More space */
+    border-radius: 2px; /* Soften edges */
+}
+
+.footer-section p,
+.footer-section ul,
+.footer-section span { /* Added span for contact details */
+    color: var(--text-light); /* Ensure light text for all content */
+    font-size: 1rem; /* Slightly larger font */
+    line-height: 1.7; /* Increased line height for readability */
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.8rem; /* More space between list items */
+}
+
+.footer-section ul li a {
+    color: var(--text-light); /* Light text for footer links */
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+    padding-bottom: 3px; /* Space for underline effect */
+}
+
+.footer-section ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--light-lavender); /* Light lavender underline */
+    transition: width 0.3s ease-out;
+}
+
+.footer-section ul li a:hover {
+    color: var(--light-lavender); /* Highlight on hover with lavender */
+}
+
+.footer-section ul li a:hover::after {
+    width: 100%; /* Expand underline on hover */
+}
+
+.footer-section.contact img {
+    filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(180deg) brightness(120%) contrast(100%); /* Make icons light */
+    vertical-align: middle;
+    margin-right: 8px; /* Space between icon and text */
+}
+
+.footer-section.qr-code {
+    display: flex; /* Use flexbox for QR section */
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    justify-content: center; /* Center content vertically */
+    text-align: center;
+}
+.footer-section.qr-code img {
+    max-width: 140px; /* Larger QR code */
+    height: auto;
+    margin-bottom: 1.5rem; /* More space */
+    border-width: 4px; /* Thicker border */
+    border-style: solid;
+    border-color: var(--light-lavender); /* Light lavender border */
+    box-shadow: 0 0 15px rgba(217, 208, 228, 0.3); /* Subtle glow around QR code */
+    border-radius: 5px; /* Slight rounding for the QR code border */
+}
+.footer-section.qr-code p {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--light-lavender); /* Light lavender text for QR prompt */
+}
+
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3.5rem; /* Increased margin for separation */
+    padding-top: 1.5rem; /* Increased padding */
+    border-top: 1px solid rgba(217, 208, 228, 0.2); /* Lighter, more subtle border */
+    font-size: 0.95rem; /* Slightly larger font */
+    color: rgba(255, 255, 255, 0.7); /* Slightly transparent white for copyright */
+}
+
+/* Background radial gradients for the footer itself */
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(217, 208, 228, 0.05), transparent 70%),
+                radial-gradient(circle at 90% 80%, rgba(217, 208, 228, 0.05), transparent 70%); /* Subtle radial gradients */
+    z-index: 0;
+}
+
+
+/* Responsive Design */
+@media screen and (max-width: 992px) {
+    .footer-container {
+        gap: 2rem;
+    }
+    .footer-section {
+        flex: 1 1 calc(50% - 2rem);
+        min-width: unset; /* Allow flexibility */
+    }
+    .footer-section h3 {
+        font-size: 1.3em;
+    }
+    .footer-section .divider {
+        margin-bottom: 1rem;
+    }
+    .footer-section.qr-code img {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 3rem 0.5rem;
+    }
+    .footer-container {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 0 15px; /* Add padding to container on small screens */
+    }
+
+    .footer-section {
+        min-width: 100%;
+        text-align: center;
+    }
+    .footer-section .divider {
+        margin: 0.8rem auto 1.2rem auto; /* Center divider on mobile */
+    }
+    .footer-section.contact img {
+        margin-right: 5px;
+    }
+    .footer-section.qr-code img {
+        max-width: 100px;
+    }
+    .footer-section h3 {
+        font-size: 1.2em;
+    }
+    .footer-section p, .footer-section ul, .footer-section span { /* Added span */
+        font-size: 0.9rem;
+    }
+    .footer-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-section h3 {
+        font-size: 1.1em;
+    }
+    .footer-section p, .footer-section ul li, .footer-section span { /* Added span */
+        font-size: 0.85rem;
+    }
+    .footer-section ul li a::after {
+        height: 0.5px; /* Thinner underline on very small screens */
+    }
+}
+
+        /* Responsive Design */
+        @media screen and (max-width: 992px) {
+            h1 { font-size: 3em; }
+            h2 { font-size: 2.4em; }
+            h3 { font-size: 1.6em; }
+
+            .hero {
+                min-height: 70vh;
+                padding: 100px 20px;
+            }
+            .hero h1 { font-size: 3.5em; }
+            .hero p { font-size: 1.2em; }
+
+            .service-grid, .gallery-grid, .testimonial-grid {
+                gap: 30px;
+            }
+
+            .service-item, .gallery-item, .testimonial-item {
+                padding: 30px;
+            }
+            .testimonial-item {
+                flex: 1 1 calc(50% - 30px);
+            }
+            .gallery-item img {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+            }
+            .navbar .logo {
+                font-size: 1.8em;
+            }
+            .navbar-links {
+                margin-top: 15px;
+                flex-direction: column;
+                width: 100%;
+            }
+            .navbar-links li {
+                margin: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar-links a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .hero {
+                padding: 80px 15px;
+                min-height: 60vh;
+            }
+            .hero h1 {
+                font-size: 2.8em;
+            }
+            .hero p {
+                font-size: 1.1em;
+            }
+            .hero .cta-button {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+
+            .service-grid, .gallery-grid, .testimonial-grid {
+                gap: 20px;
+                padding: 15px;
+            }
+
+            .service-item, .gallery-item, .testimonial-item {
+                min-width: unset;
+                flex: 1 1 calc(100% - 20px);
+            }
+            .gallery-item img {
+                height: 200px;
+            }
+
+            .services h2,
+            .gallery h2,
+            .testimonials h2,
+            .contact-cta h2 {
+                font-size: 2.2em;
+                margin-bottom: 30px;
+            }
+
+            .contact-cta .cta-button {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .footer-section {
+                min-width: 100%;
+                text-align: center; /* Center footer sections on mobile */
+            }
+            .footer-section .divider {
+                margin: 0.8rem auto 1.2rem auto; /* Center divider on mobile */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 15px;
+                min-height: 50vh;
+            }
+            .hero h1 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+            .hero p {
+                font-size: 0.95em;
+                margin-bottom: 25px;
+            }
+
+            .hero .cta-button,
+            .contact-cta .cta-button {
+                font-size: 0.9em;
+                padding: 10px 20px;
+            }
+
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.6em; }
+            h3 { font-size: 1.3em; }
+
+            .service-item .icon {
+                font-size: 3em;
+            }
+
+            .gallery-item img {
+                height: 180px;
+            }
+            .gallery-item .overlay-text {
+                font-size: 1.4em;
+            }
+
+            .testimonial-item .client-photo {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+        <div class="logo">WINE & DINE</div>
+        <ul class="navbar-links">
+            <li><a href="index.html.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Our Event Gallery</h1>
+
+        <section class="gallery-section">
+            <div class="container image-grid-wrapper">
+                <h2>Moments We've Crafted</h2>
+
+                <div class="category-filter">
+                    <input type="radio" id="filterAll" name="categoryFilter" value="all" checked>
+                    <label for="filterAll">All</label>
+
+                    <input type="radio" id="filterWedding" name="categoryFilter" value="wedding">
+                    <label for="filterWedding">Wedding</label>
+
+                    <input type="radio" id="filterBirthday" name="categoryFilter" value="birthday">
+                    <label for="filterBirthday">Birthday</label>
+
+                    <input type="radio" id="filterCorporate" name="categoryFilter" value="corporate">
+                    <label for="filterCorporate">Corporate</label>
+
+                    <input type="radio" id="filterOther" name="categoryFilter" value="other">
+                    <label for="filterOther">Other</label>
+                </div>
+
+                <div class="image-grid">
+                    <div class="grid-item" data-category="wedding">
+                        <a href="#img1"><img src="https://i.pinimg.com/736x/e2/16/b2/e216b20ae2afb56a356df2cb2f0d8abc.jpg" alt="Elegant Wedding"></a>
+                        <div class="overlay"><span class="overlay-text">Elegant Wedding</span></div>
+                    </div>
+                    <div class="grid-item" data-category="wedding">
+                        <a href="#img2"><img src="https://i.pinimg.com/736x/39/4d/5c/394d5caab2ce6a349140f03e0a83296a.jpg" alt="Garden Wedding"></a>
+                        <div class="overlay"><span class="overlay-text">Garden Wedding</span></div>
+                    </div>
+                    <div class="grid-item" data-category="wedding">
+                        <a href="#img3"><img src="https://i.pinimg.com/1200x/9e/40/60/9e40608d62fc4267f779fd94ea55bd21.jpg" alt="Ceremony Decor"></a>
+                        <div class="overlay"><span class="overlay-text">Ceremony Decor</span></div>
+                    </div>
+
+                    <div class="grid-item" data-category="birthday">
+                        <a href="#img4"><img src="https://i.pinimg.com/736x/56/ba/42/56ba425b1242f0803ed1a5aa117c922d.jpg" alt="Kids Birthday Party"></a>
+                        <div class="overlay"><span class="overlay-text">Kids Birthday</span></div>
+                    </div>
+                    <div class="grid-item" data-category="birthday">
+                        <a href="#img5"><img src="https://i.pinimg.com/1200x/e4/41/b0/e441b07f804a2c18697662313c991d01.jpg" alt="Adult Birthday Gala"></a>
+                        <div class="overlay"><span class="overlay-text">Adult Gala</span></div>
+                    </div>
+
+                    <div class="grid-item" data-category="corporate">
+                        <a href="#img6"><img src="https://i.pinimg.com/1200x/bd/cc/38/bdcc38919040a1cdcbf5a52f05621f21.jpg" alt="Conference Setup"></a>
+                        <div class="overlay"><span class="overlay-text">Conference Setup</span></div>
+                    </div>
+                    <div class="grid-item" data-category="corporate">
+                        <a href="#img7"><img src="https://i.pinimg.com/736x/07/7a/a5/077aa54a567c65d107e457574e09f50a.jpg" alt="Product Launch"></a>
+                        <div class="overlay"><span class="overlay-text">Product Launch</span></div>
+                    </div>
+
+                    <div class="grid-item" data-category="other">
+                        <a href="#img8"><img src="https://i.pinimg.com/736x/a7/bc/ff/a7bcff60e0f24e4720a3d83e9c794489.jpg" alt="Baby Shower Decor"></a>
+                        <div class="overlay"><span class="overlay-text">Baby Shower</span></div>
+                    </div>
+                    <div class="grid-item" data-category="other">
+                        <a href="#img9"><img src="https://i.pinimg.com/736x/82/b4/f7/82b4f79decec08db8c385644f30a8862.jpg" alt="Anniversary Dinner"></a>
+                        <div class="overlay"><span class="overlay-text">Anniversary Dinner</span></div>
+                    </div>
+                    <div class="grid-item" data-category="other">
+                        <a href="#img10"><img src="https://i.pinimg.com/1200x/b0/49/9b/b0499bcf83acff4a62b3f7a861efdfe0.jpg" alt="Themed Party"></a>
+                        <div class="overlay"><span class="overlay-text">Followers Party</span></div>
+                    </div>
+                    <div class="grid-item" data-category="other">
+                        <a href="#img10"><img src="https://i.pinimg.com/736x/e3/4f/e9/e34fe9c17e8571ff40a88c379beb2730.jpg" alt="Followers party"></a>
+                        <div class="overlay"><span class="overlay-text">Themed Party</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section about">
+                <h3>WINE & DINE</h3>
+                <div class="divider"></div>
+                <p>
+                    WINE & DINE specializes in Event Management, Catering, Photography, and PR services.
+                    We make weddings, corporate events, and parties unforgettable with our expertise.
+                </p>
+            </div>
+
+            <div class="footer-section posts">
+                <h3>Recent Posts</h3>
+                <div class="divider"></div>
+                <ul>
+                    <li><a href="hosting wedding.html">How to Host a Perfect Wedding</a></li>
+                    <li><a href="#">Corporate Event Ideas</a></li>
+                    <li><a href="#">Themed Birthday Parties</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <div class="divider"></div>
+                <img width="20" height="20" src="https://img.icons8.com/offices/30/marker.png" alt="marker" />
+                <span> Lahore, Pakistan</span><br>
+                <img width="20" height="20" src="phone.jpeg" alt="phone--v1" />
+                <span> +92 300 123 4567</span><br>
+                <img width="20" height="20" src="email.jpeg" alt="new-post" />
+                <span>info@WINE&DINE.com</span>
+            </div>
+
+            <div class="footer-section qr-code">
+                <img src="qr.jpeg" alt="QR Code">
+                <p>Follow Us on Instagram</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 WINE & DINE | All rights reserved by HIRA & ARZOO</p>
+        </div>
+    </footer>
+
+</body>
+</html>

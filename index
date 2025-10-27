@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festara</title>
+  <link rel="stylesheet" href="index.css" />
+
+</head>
+
+
+<body>
+  <h1> </h1>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo.png" class="logo-img">
+
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="EVENTS.html">EVENTS</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="Gallery.html">Our Gallery</a></li>
+    </ul>
+    <a href="contact.html" class="login-button">Let's Connect</a>
+  </nav>
+  <header class="hero">
+    <div class="slideshow">
+      <div class="slide" style="background-image: url('1.jpg');"></div>
+      <div class="slide" style="background-image: url('2.jpg');"></div>
+      <div class="slide" style="background-image: url('3.jpg');"></div>
+      <div class="slide" style="background-image: url('4.jpg');"></div>
+      <div class="slide" style="background-image: url('5.jpg');"></div>
+    </div>
+
+    <div class="hero-content">
+      <h1>Welcome <br> to WINE & DINE</h1>
+      <p>Creating unforgettable moments for every occasion.</p>
+    </div>
+  </header>
+
+  <div class="hero-section">
+    <p class="hero-text">WINE & DINE is a one-window solution for your Events</p>
+    <a href="EVENTS.html" class="hero-button">OUR SERVICES <span>»</span></a>
+  </div>
+  
+
+
+     <section class="services" id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="service-grid">
+                <div class="service-item">
+                    <div class="icon">💍</div> <h3>Weddings</h3>
+                    <p>From intimate ceremonies to grand celebrations, we craft your perfect day.</p>
+                </div>
+                <div class="service-item">
+                    <div class="icon">🎂</div> <h3>Birthdays</h3>
+                    <p>Memorable parties for all ages, designed with fun and flair.</p>
+                </div>
+                <div class="service-item">
+                    <div class="icon">🏢</div> <h3>Corporate Events</h3>
+                    <p>Professional and impactful events that leave a lasting impression.</p>
+                </div>
+                </div>
+        </div>
+    </section>
+
+
+
+  
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <!-- About Section -->
+      <div class="footer-section about">
+        <h3>About Memoria.co</h3>
+        <div class="divider"></div>
+        <p>
+          Memoria.co specializes in Event Management, Catering, Photography, and PR services.
+          We make weddings, corporate events, and parties unforgettable with our expertise.
+        </p>
+      </div>
+
+      <!-- Recent Posts Section -->
+      <div class="footer-section posts">
+        <h3>Recent Posts</h3>
+        <div class="divider"></div>
+        <ul>
+          <li><a href="hosting wedding.html">How to Host a Perfect Wedding</a></li>
+          <li><a href="#">Corporate Event Ideas</a></li>
+          <li><a href="#">Themed Birthday Parties</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="footer-section contact">
+        <h3>Contact Us</h3>
+        <div class="divider"></div>
+        <img width="20" height="20" src="https://img.icons8.com/offices/30/marker.png" alt="marker" />
+        <span> UET, Narowal, Pakistan</span><br>
+        <img width="20" height="20" src="phone.png" alt="phone--v1" />
+        <span> +92 300 488 6387</span><br>
+        <img width="20" height="20" src="email.png" alt="new-post" />
+        <span>info@WINE&DINE.com</span>
+      </div>
+
+      <!-- QR Code Section -->
+      <div class="footer-section qr-code">
+        <img src="qr.png" alt="QR Code">
+        <p>Follow Us on Instagram</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 EventPro | All rights reserved</p>
+    </div>
+  </footer>
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+sample 
+
+        <section class="our-team">
+            <div class="container">
+                <h2>Meet The Dream Team</h2>
+                <div class="team-grid">
+                    <div class="team-member-card">
+                        <img src="https://i.pinimg.com/736x/e6/d0/d8/e6d0d88b8d497b67dda4c775ca39dd89.jpg" alt="Sarah - Lead Planner">
+                        <h3>Arzoo Atelier</h3>
+                        <p>Lead Event Strategist</p>
+                        <p>Arzoo is the visionary behind Dream Events, with a passion for turning complex ideas into stunning realities. Her keen eye for detail ensures every event is flawless.</p>
+                    </div>
+                    <div class="team-member-card">
+                        <img src="https://i.pinimg.com/736x/aa/b4/d9/aab4d96563ba40788accbfbb97e83d99.jpg" alt="Mark - Creative Director">
+                        <h3>Hira Lumina</h3>
+                        <p>Creative Director</p>
+                        <p>Hira brings imagination and artistic flair to every design. He specializes in transforming spaces and creating unique atmospheres that captivate guests.</p>
+                    </div>
+                    <div class="team-member-card">
+                        <img src="https://i.pinimg.com/736x/c8/f1/b7/c8f1b74a20f528d490f42f689f29b95a.jpg" alt="Maria - Logistics Coordinator">
+                        <h3>Ayesha Luxe</h3>
+                        <p>Logistics Coordinator</p>
+                        <p>Ayesha is our organizational powerhouse, ensuring every timeline, vendor, and last-minute change is handled with calm efficiency and precision.</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
